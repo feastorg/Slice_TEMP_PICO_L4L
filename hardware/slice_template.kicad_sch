@@ -4490,7 +4490,7 @@
 		)
 		(uuid "757f0dd6-de53-42d7-9331-f2d97b846ebd")
 	)
-	(text "Raspberry Pi Pico (RP2040) notes:\n- GPIO are 3.3 V and not 5 V tolerant.\n- ADC inputs are GPIO26-GPIO28 (ADC0-ADC2).\n- Power: the slice 5V enters VSYS through D2 (Schottky). VBUS is the micro-USB 5 V\n  only and stays unconnected (Pico datasheet 4.5, Powering Pico).\n- Bus I2C reaches I2C0 on GPIO20 (SDA) and GPIO21 (SCL) through the comms jumpers.\n- E-stop reaches GPIO0 through R1; the LED takes data from GPIO1, and C7 decouples its supply."
+	(text "Raspberry Pi Pico (RP2040) notes:\n- GPIO are 3.3 V and not 5 V tolerant.\n- ADC inputs are GPIO26-GPIO28 (ADC0-ADC2).\n- Power: the slice 5V enters VSYS through D2 (Schottky). VBUS is the micro-USB 5 V\n  only and stays unconnected (Pico datasheet 4.5, Powering Pico).\n- Bus I2C reaches I2C0 on GPIO20 (SDA) and GPIO21 (SCL) through the comms jumpers.\n- E-stop: R1 and R2 bring the 5 V line down to GPIO0 (2.90 V at 4.3 V, 3.54 V at 5.25 V).\n  Firmware must turn off GPIO0's internal pull-down (50-80k), which lowers that level.\n- The LED takes data from GPIO1, and C7 decouples its supply."
 		(exclude_from_sim no)
 		(at 14.478 252.984 0)
 		(effects
@@ -9271,7 +9271,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "33k"
 			(at 24.13 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9314,6 +9314,17 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0733KL"
+			(at 24.13 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "936b6f7f-eb7d-4f6d-9a69-d3a6880c8c0d")
 		)
@@ -9324,6 +9335,174 @@
 			(project ""
 				(path "/66043bca-a260-4915-9fce-8a51d324c687/a4d66d05-b498-454f-8d54-68b671c284b9"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 24.13 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69c3d089-7638-4971-bbae-cbd9cd6afedf")
+		(property "Reference" "R2"
+			(at 26.162 45.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "68k"
+			(at 24.13 45.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 22.352 45.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "E-stop divider and pull-down: an open line reads LOW (stop)"
+			(at 24.13 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
+			(at 24.13 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f930702-aaac-46da-b95c-60ca708b84b2")
+		)
+		(pin "2"
+			(uuid "1715f3b2-7e62-42cc-ae19-a77f1f201d7e")
+		)
+		(instances
+			(project ""
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a4d66d05-b498-454f-8d54-68b671c284b9"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 24.13 49.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea8a2073-7bef-4dce-99be-c7bf709574c9")
+		(property "Reference" "#PWR09"
+			(at 24.13 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 24.13 53.086 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 24.13 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24.13 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 24.13 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a5f28a05-5132-430e-9833-c54f8bf371f2")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/a4d66d05-b498-454f-8d54-68b671c284b9"
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -9362,7 +9541,7 @@
 		(uuid "40416e4f-e346-4785-8d9a-375bd117e5b3")
 	)
 	(label "ESTOP_MCU"
-		(at 24.13 41.91 270)
+		(at 24.13 41.91 180)
 		(effects
 			(font
 				(size 1.27 1.27)
