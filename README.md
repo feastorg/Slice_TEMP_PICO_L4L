@@ -9,7 +9,7 @@ is free for the new design.
 **Board:** L, 100 × 145 mm, 4 layers · **MCU:** Raspberry Pi Pico (RP2040) ·
 **Generation:** G3 · details in [`slice.yaml`](slice.yaml)
 
-**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/Slice_TEMP_PICO_L4L/)
+**Site:** [schematic, board renders, fab outputs and case](https://feastorg.github.io/hardware/Slice_TEMP_PICO_L4L/)
 
 ## Connections
 
