@@ -8348,17 +8348,6 @@
 		(layer "Edge.Cuts")
 		(uuid "4260f0a8-ef1b-41f3-bf98-9e2ac46a984a")
 	)
-	(gr_text "${SOURCE_STAMP}"
-		(at 140.4 20.7 0)
-		(layer "F.SilkS")
-		(uuid "c46ba61b-ab3e-54d4-b088-12b144c6a2b1")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "GND"
 		(at 95.7027 101.4371 315)
 		(layer "F.SilkS")
@@ -8477,6 +8466,17 @@
 				(thickness 0.15)
 			)
 			(justify left top)
+		)
+	)
+	(gr_text "${SOURCE_STAMP}"
+		(at 140.4 20.7 0)
+		(layer "F.SilkS")
+		(uuid "c46ba61b-ab3e-54d4-b088-12b144c6a2b1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
 		)
 	)
 	(gr_text "LED"
@@ -8848,7 +8848,7 @@
 		(uuid "b7efa5ff-b7c4-4422-82dc-0695ef9a56ab")
 	)
 	(via
-		(at 98.1017 142.5)
+		(at 98.1017 142.52)
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
@@ -8932,7 +8932,7 @@
 	)
 	(segment
 		(start 98.1017 143.405)
-		(end 98.1017 142.5)
+		(end 98.1017 142.52)
 		(width 0.5)
 		(layer "B.Cu")
 		(net "GND")
